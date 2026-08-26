@@ -16,19 +16,32 @@ import { team } from "../data/testimonials";
 function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
+
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const onChange = () => setReducedMotion(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    const video = videoRef.current;
+    if (!video) return;
+
+    const onPlay = () => setPlaying(true);
+    video.addEventListener("play", onPlay);
+
+    video.load();
+    video.play().catch((err) => {
+      console.warn("[hero-video] autoplay blocked:", err.message);
+      const handler = () => {
+        video.play().catch(() => {});
+        document.removeEventListener("click", handler);
+        document.removeEventListener("touchstart", handler);
+      };
+      document.addEventListener("click", handler, { once: true });
+      document.addEventListener("touchstart", handler, { once: true });
+    });
+
+    return () => video.removeEventListener("play", onPlay);
   }, []);
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -49,27 +62,18 @@ function Hero() {
 
   return (
     <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-ink-950">
-      {reducedMotion ? (
-        <img
-          src="/assets/hero-fallback.jpg"
-          alt=""
-          aria-hidden
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      ) : (
-        <video
-          ref={videoRef}
-          className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/assets/hero-fallback.jpg"
-          aria-hidden
-          src="/assets/hero-video.mp4"
-        />
-      )}
+      <video
+        ref={videoRef}
+        className="absolute inset-0 h-full w-full object-cover"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster="/assets/hero-fallback.jpg"
+        aria-hidden
+        src="/assets/hero-video.mp4"
+      />
       <div aria-hidden className="absolute inset-0 bg-ink-950/45" />
       <div
         aria-hidden
@@ -86,6 +90,20 @@ function Hero() {
       />
 
       <div ref={contentRef} className="container-x relative pb-28 pt-48 md:pb-36">
+        {!playing && (
+          <button
+            type="button"
+            aria-label="Play background video"
+            onClick={() => {
+              videoRef.current?.play().then(() => setPlaying(true)).catch(() => {});
+            }}
+            className="absolute right-6 top-6 z-20 flex h-14 w-14 items-center justify-center border border-gold-500/60 bg-ink-950/60 text-gold-400 backdrop-blur-sm transition-colors hover:border-gold-300 hover:text-gold-200 md:right-10 md:top-10"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+              <polygon points="6,3 20,12 6,21" />
+            </svg>
+          </button>
+        )}
         <p className="hero-rise eyebrow !text-gold-300" style={{ animationDelay: "150ms" }}>
           ARV Constructions — Precision Before Permission
         </p>
