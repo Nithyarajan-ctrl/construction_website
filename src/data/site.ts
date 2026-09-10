@@ -10,6 +10,7 @@ export const site = {
   nameLine2: "Constructions",
   fullName: "ARV Constructions",
   shortName: "ARV",
+  displayName: "SRI VENKATESHWARA PLANNERS",
   tagline: "Precision Before Permission",
 
   logo: "/assets/logo.png",

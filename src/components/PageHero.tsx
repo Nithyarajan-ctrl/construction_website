@@ -10,7 +10,7 @@ interface PageHeroProps {
 /** Inner-page banner — quiet, editorial, blueprint grid + optional imagery. */
 export function PageHero({ eyebrow, title, intro, image }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-ink-950 pt-44 pb-24 lg:pt-52 lg:pb-28">
+    <section className="relative overflow-hidden bg-ink-950 pt-28 pb-14 lg:pt-36 lg:pb-16">
       {image && (
         <>
           <img src={image} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-[0.22]" />
@@ -26,7 +26,7 @@ export function PageHero({ eyebrow, title, intro, image }: PageHeroProps) {
           </div>
         </Reveal>
         <Reveal delay={100}>
-          <h1 className="display-1 mt-7 max-w-3xl text-[clamp(2.6rem,6vw,5rem)] text-bone-50">{title}</h1>
+          <h1 className="display-2 mt-7 max-w-3xl text-[clamp(2.1rem,4.6vw,3.9rem)] text-bone-50">{title}</h1>
         </Reveal>
         {intro && (
           <Reveal delay={200}>

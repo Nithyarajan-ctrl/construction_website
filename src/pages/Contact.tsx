@@ -65,7 +65,7 @@ export default function Contact() {
       <div className="h-24 bg-ink-950" />
 
       {/* Contact Details */}
-      <section className="bg-ink-950 py-20 lg:py-28" aria-label="Contact details">
+      <section className="bg-ink-950 py-14 lg:py-20" aria-label="Contact details">
         <div className="container-x">
           <Reveal>
             <div className="text-center">

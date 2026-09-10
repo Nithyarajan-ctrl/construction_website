@@ -26,7 +26,7 @@ export default function Gallery() {
         image="/assets/img/plan-9.jpg"
       />
 
-      <section className="hairline-t bg-ink-900 py-24 lg:py-32" aria-label="Gallery grid">
+      <section className="hairline-t bg-ink-900 py-14 lg:py-20" aria-label="Gallery grid">
         <div className="container-x">
           {/* Filters */}
           <Reveal variant="fade" className="flex flex-wrap gap-2.5">
@@ -47,7 +47,7 @@ export default function Gallery() {
           </Reveal>
 
           {/* Masonry-style grid */}
-          <div key={active} className="mt-14 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
+          <div key={active} className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
             {images.map((g, i) => (
               <Reveal key={g.src} variant="fade" delay={(i % 3) * 80}>
                 <button

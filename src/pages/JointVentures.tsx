@@ -19,7 +19,7 @@ export default function JointVentures() {
   return (
     <>
       {/* Hero — light editorial */}
-      <section className="relative overflow-hidden bg-bone-50 pt-44 pb-24 text-ink-900 lg:pt-52 lg:pb-28">
+      <section className="relative overflow-hidden bg-gold-500 pt-32 pb-16 text-ink-900 lg:pt-40 lg:pb-20">
         <svg aria-hidden className="pointer-events-none absolute -left-20 bottom-0 h-[480px] w-[480px] opacity-[0.06]" viewBox="0 0 200 200" fill="none">
           <rect x="40" y="50" width="55" height="120" stroke="#0c0c0e" />
           <rect x="105" y="25" width="60" height="145" stroke="#0c0c0e" />
@@ -38,7 +38,7 @@ export default function JointVentures() {
               <br />
               Let’s Build Something
               <br />
-              <em className="italic text-gold-600">Valuable Together.</em>
+                <em className="italic text-ink-900">Valuable Together.</em>
             </h1>
           </Reveal>
           <Reveal delay={200}>
@@ -51,10 +51,10 @@ export default function JointVentures() {
       </section>
 
       {/* Why partner */}
-      <section className="bg-white py-24 lg:py-32" aria-label="Why partner with us">
+      <section className="bg-gold-200 py-14 lg:py-20" aria-label="Why partner with us">
         <div className="container-x">
           <SectionHeading dark eyebrow="The Partnership" title={<>Why Partner With Us?</>} />
-          <div className="mt-16 grid gap-x-14 gap-y-0 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-x-14 gap-y-0 sm:grid-cols-2 lg:grid-cols-3">
             {jvWhy.map((w, i) => (
               <Reveal key={w.title} delay={(i % 3) * 90}>
                 <div className="group border-t-2 border-ink-900/10 py-8 pr-4 transition-colors duration-400 hover:border-gold-500">
@@ -69,7 +69,7 @@ export default function JointVentures() {
       </section>
 
       {/* Cinematic JV flow */}
-      <section className="relative overflow-hidden bg-ink-950 py-28 lg:py-36" aria-label="JV process">
+      <section className="relative overflow-hidden bg-ink-950 py-14 lg:py-20" aria-label="JV process">
         <img src="/assets/img/dusk-5.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-15" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-ink-950 via-ink-950/80 to-ink-950" />
         <div className="container-x relative">
@@ -84,7 +84,7 @@ export default function JointVentures() {
               </>
             }
           />
-          <ol className="mx-auto mt-20 flex max-w-5xl flex-col items-stretch gap-0 md:flex-row md:items-center md:justify-between md:gap-2">
+          <ol className="mx-auto mt-10 flex max-w-5xl flex-col items-stretch gap-0 md:flex-row md:items-center md:justify-between md:gap-2">
             {jvProcess.map((step, i) => (
               <Reveal as="li" key={step} delay={i * 90} className="flex flex-col items-center">
                 <span
@@ -110,7 +110,7 @@ export default function JointVentures() {
           </ol>
 
           <Reveal delay={160}>
-            <div className="mt-16 flex flex-col items-center justify-center gap-5 sm:flex-row">
+            <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">
               <Button to="/enquiry" variant="solid">Own Land? Explore a JV Opportunity</Button>
             </div>
             <p className="mt-6 text-center text-xs uppercase tracking-[0.24em] text-mist/50">
@@ -121,7 +121,7 @@ export default function JointVentures() {
       </section>
 
       {/* Enquiry */}
-      <section className="hairline-t bg-ink-900 py-24" aria-label="JV enquiry">
+      <section className="hairline-t bg-ink-900 py-14" aria-label="JV enquiry">
         <div className="container-x max-w-4xl">
           <EnquiryForm />
         </div>

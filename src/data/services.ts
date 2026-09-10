@@ -20,7 +20,7 @@ export const planningServices: ServiceItem[] = [
   { id: "cmda-compliance", title: "Planning Rule Compliance Review", blurb: "Planning and development rule compliance review, regularisation and compliance assistance." },
   { id: "cmda-objection", title: "Objection Response Coordination", blurb: "Scrutiny and objection response coordination with planning authorities." },
   { id: "cmda-revise", title: "Approval Revision & Resubmission", blurb: "Approval revision and resubmission coordination when modifications are required." },
-  { id: "cmda-noc", title: "NOC & Departmental Clearance", blurb: "Required NOC coordination across all relevant departments — Fire, CMWSSB, TNPCB, Electricity, Revenue, Highways." },
+  { id: "cmda-noc", title: "NOC & Departmental Clearance", blurb: "Required NOC coordination across all relevant departments — CMRL, Fire, CMWSSB, TNPCB, Electricity, Revenue and Highways." },
   { id: "cmda-stalled", title: "Existing & Stalled Application Review", blurb: "Review and recovery of existing or stalled planning applications." },
   { id: "cmda-documentation", title: "Documentation & Final Handover", blurb: "Approval documentation, verification and final handover coordination." },
   { id: "dtcp-approval", title: "DTCP Approval", blurb: "DTCP land and building approval coordination including zone conversion support." },
@@ -33,6 +33,23 @@ export const planningServices: ServiceItem[] = [
   { id: "feasibility", title: "Pre-Approval Feasibility Assessment", blurb: "Pre-approval feasibility assessment, site and development potential assessment before committing to the approval pathway." },
   { id: "drawing", title: "Approval-Oriented Drawings", blurb: "Site plans, floor plans, elevations, sections, parking, setbacks, FSI statements and structural drawing coordination — organised around actual approval requirements." },
 ];
+
+/** Related approval services shown together as one planning point. */
+export const planningServiceGroups = [
+  { id: "planning-building", numbers: [1, 2, 3, 4], title: "Planning & Building Permission" },
+  { id: "development-approvals", numbers: [5, 6, 9, 10, 11, 12], title: "Development & Compliance Approvals" },
+  { id: "land-development", numbers: [7, 8], title: "Layout & Land Development" },
+  { id: "application-support", numbers: [13], title: "Application Support" },
+  { id: "clearance-handover", numbers: [14, 15, 16, 17, 19], title: "Clearance, Revision & Handover" },
+  {
+    id: "dtcp-building-land",
+    numbers: [18, 20],
+    title: "DTCP, Building & Land Approvals",
+    blurb: "DTCP zone conversion, building approval, land approval, land layout, NOC, layout approval and constitution building.",
+  },
+  { id: "design-coordination", numbers: [21, 22, 23, 24], title: "Design & Technical Coordination" },
+  { id: "feasibility-drawings", numbers: [25, 26], title: "Feasibility & Approval-Oriented Drawings" },
+] as const;
 
 export const planningProcess = [
   { step: "01", title: "Site & Project Assessment", desc: "Evaluate the site and understand project requirements." },

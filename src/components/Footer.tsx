@@ -6,7 +6,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="relative border-t border-gold-600/15 bg-ink-950">
-      <div className="container-x py-20 lg:py-24">
+      <div className="container-x py-14 lg:py-16">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           {/* Brand */}
           <Reveal variant="fade">
@@ -15,9 +15,9 @@ export function Footer() {
                 <img src={site.logo} alt={`${site.fullName} logo`} className="h-16 w-auto" />
               </Link>
               <p className="mt-6 font-serif text-xl leading-snug text-bone-100">
-                ARV
+                {site.displayName}
                 <br />
-                <span className="text-gold-400">Constructions</span>
+                <span className="text-gold-400">ARV Constructions</span>
               </p>
               <p className="mt-5 max-w-xs text-sm leading-relaxed text-mist/70">
                 Professional planning, CMDA/DTCP approval assistance, joint ventures and construction solutions — Precision Before Permission.

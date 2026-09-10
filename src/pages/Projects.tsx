@@ -30,7 +30,7 @@ export default function Projects() {
         image="/assets/img/dusk-2.jpg"
       />
 
-      <section className="hairline-t bg-ink-900 py-24 lg:py-32" aria-label="Project list">
+      <section className="hairline-t bg-ink-900 py-14 lg:py-20" aria-label="Project list">
         <div className="container-x">
           {/* Filters */}
           <Reveal variant="fade" className="flex flex-wrap gap-2.5">
@@ -55,18 +55,18 @@ export default function Projects() {
 
           {/* Grid */}
           {list.length > 0 ? (
-            <div key={active} className="mt-16 grid gap-x-8 gap-y-16 md:grid-cols-2">
+            <div key={active} className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2">
               {list.map((p, i) => (
                 <ProjectCard key={p.slug} project={p} index={i} />
               ))}
             </div>
           ) : (
-            <div className="hairline-y mt-16 py-24 text-center">
+            <div className="hairline-y mt-10 py-16 text-center">
               <Gold>No projects in this category yet.</Gold>
             </div>
           )}
 
-          <p className="mt-14 text-xs italic text-mist/40">
+          <p className="mt-8 text-xs italic text-mist/40">
             Projects are being added as they are confirmed by our clients.
           </p>
         </div>

@@ -25,7 +25,7 @@ export default function Enquiry() {
         image="/assets/img/dusk-0_5.jpg"
       />
 
-      <section className="hairline-t bg-ink-900 py-24 lg:py-32" aria-label="Enquiry form">
+      <section className="hairline-t bg-ink-900 py-14 lg:py-20" aria-label="Enquiry form">
         <div className="container-x max-w-4xl">
           <Reveal>
             <EnquiryForm />

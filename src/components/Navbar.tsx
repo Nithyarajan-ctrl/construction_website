@@ -57,11 +57,11 @@ export function Navbar() {
               className={`w-auto transition-all duration-500 ${scrolled ? "h-11" : "h-14"}`}
             />
             <span className="hidden lg:flex flex-col leading-tight">
-              <span className="font-serif text-[17px] text-bone-100 tracking-wide">
-                ARV
+              <span className="font-serif text-[13px] text-bone-100 tracking-[0.12em]">
+                {site.displayName}
               </span>
-              <span className="font-serif text-[13px] text-gold-400 tracking-[0.22em] uppercase">
-                Constructions
+              <span className="font-serif text-[11px] text-gold-400 tracking-[0.18em] uppercase">
+                ARV Constructions
               </span>
             </span>
           </Link>

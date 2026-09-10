@@ -29,7 +29,7 @@ export default function Construction() {
       />
 
       {/* Services */}
-      <section className="bg-ink-900 py-28 lg:py-36" aria-label="Construction services">
+      <section className="bg-ink-900 py-14 lg:py-20" aria-label="Construction services">
         <div className="container-x">
           <SectionHeading
             eyebrow="Capabilities"
@@ -41,7 +41,7 @@ export default function Construction() {
               </>
             }
           />
-          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {constructionServices.map((s, i) => (
               <Reveal key={s.id} delay={(i % 3) * 100}>
                 <div className="group hairline-y h-full bg-ink-850/60 p-9 transition-all duration-500 hover:bg-gold-500/[0.05]">
@@ -76,7 +76,7 @@ export default function Construction() {
       </section>
 
       {/* Process chain */}
-      <section className="blueprint-grid hairline-t bg-ink-950 py-28 lg:py-36" aria-label="Construction process">
+      <section className="blueprint-grid hairline-t bg-ink-950 py-14 lg:py-20" aria-label="Construction process">
         <div className="container-x">
           <SectionHeading
             align="center"
@@ -89,7 +89,7 @@ export default function Construction() {
               </>
             }
           />
-          <ol className="mx-auto mt-20 flex max-w-5xl flex-wrap items-start justify-center gap-x-3 gap-y-8">
+          <ol className="mx-auto mt-10 flex max-w-5xl flex-wrap items-start justify-center gap-x-3 gap-y-6">
             {constructionProcess.map((step, i) => (
               <Reveal as="li" key={step} delay={i * 80} className="flex items-center">
                 <div className="flex flex-col items-center text-center">
@@ -110,7 +110,7 @@ export default function Construction() {
         </div>
       </section>
 
-      <section className="hairline-t bg-ink-900 py-24" aria-label="Enquire about construction">
+      <section className="hairline-t bg-ink-900 py-14" aria-label="Enquire about construction">
         <div className="container-x max-w-4xl">
           <EnquiryForm />
         </div>

@@ -1,30 +1,358 @@
-import { Counter } from "../components/Counter";
+import { useEffect, useRef, useState } from "react";
 import { FinalCTA } from "../components/FinalCTA";
+import { PageHero } from "../components/PageHero";
 import { PageMeta } from "../lib/meta";
 import { Reveal } from "../components/Reveal";
 import { Gold, SectionHeading } from "../components/SectionHeading";
-import { PageHero } from "../components/PageHero";
+import { Button } from "../components/Button";
 
-const pillars = [
-  {
-    title: "Our Mission",
-    text: "To make building approvals faster, clearer, and more predictable — so builders can build with confidence. We combine approval expertise, project coordination and development insight to help builders and landowners make informed decisions, avoid unnecessary delays and move viable projects forward.",
-  },
-  {
-    title: "Our Vision",
-    text: "To be the region's most trusted planning and construction partner, known for integrity, craftsmanship and end-to-end capability — from initial feasibility to finished structure.",
-  },
-];
+/* ════════════════════════ 01 · STORY ══════════════════════ */
 
-const values = [
-  "Regulatory awareness in every plan",
-  "Transparent communication at every stage",
-  "One accountable team, concept to completion",
-  "Craftsmanship over shortcuts",
-];
+function Story() {
+  return (
+    <section className="hairline-b bg-ink-900 py-16 lg:py-24" aria-label="Company story">
+      <div className="container-x grid items-center gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div>
+          <SectionHeading
+            eyebrow="Our Story"
+            title={
+              <>
+                Built on Experience.
+                <br />
+                <Gold>Driven by Trust.</Gold>
+              </>
+            }
+          />
+          <Reveal delay={220}>
+            <p className="mt-8 max-w-xl text-[15px] leading-[1.9] text-mist/85">
+              ARV Constructions was established with a clear purpose — to simplify the process from
+              land to development by bringing together planning, approvals and construction under one
+              coordinated system. Founded by <strong className="font-medium text-bone-100">R.C. Raviraj</strong>,
+              B.E., the practice reflects more than two decades of industry experience and a belief
+              that projects move faster when preparation, compliance and communication are managed
+              together from the start.
+            </p>
+          </Reveal>
+          <Reveal delay={260}>
+            <p className="mt-5 max-w-xl text-[15px] leading-[1.9] text-mist/85">
+              Over the years, we have supported projects across Chennai, Tiruvallur, Kanchipuram,
+              Coimbatore, Madurai and several other regions in Tamil Nadu. Our role is to help
+              landowners, builders and investors navigate the planning, approval and development
+              process with clarity, consistency and professional guidance — so that each project is
+              positioned for better outcomes from the very beginning.
+            </p>
+          </Reveal>
+          <Reveal delay={300}>
+            <div className="mt-8 flex items-center gap-3">
+              <span className="h-px w-12 bg-gold-600/50" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-gold-500">Since 2003</span>
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal delay={180}>
+          <div className="group relative overflow-hidden bg-ink-850">
+            <div className="img-zoom-wrap" style={{ aspectRatio: "4/3.2" }}>
+              <img
+                src="/assets/img/plan-6.jpg"
+                alt="Office exterior view"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/30 to-transparent" />
+            <div className="absolute bottom-0 left-0 w-full p-8">
+              <p className="eyebrow !text-gold-300">The Foundation</p>
+              <p className="mt-3 max-w-md font-serif text-lg italic leading-relaxed text-bone-50">
+                "We believe every approval journey can be better when the planning, documentation and
+                coordination are handled with equal care."
+              </p>
+              <span className="mt-4 inline-block h-px w-8 bg-gold-500/50" />
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ════════════════════════ 02 · JOURNEY COUNTER ══════════════════════ */
+
+function JourneyCounter() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { setVisible(true); io.disconnect(); } },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const counters = [
+    { end: 23, suffix: "+", label: "Years of Expertise" },
+    { end: 120, suffix: "+", label: "Projects Delivered" },
+    { end: 80, suffix: "+", label: "Clients Served" },
+    { end: 12, suffix: "+", label: "Ongoing Projects" },
+  ];
+
+  return (
+    <section ref={ref} className="bg-ink-950 py-14 lg:py-20" aria-label="Our journey in numbers">
+      <div className="container-x">
+        <div className="grid grid-cols-2 gap-px bg-gold-600/10 lg:grid-cols-4">
+          {counters.map((c, i) => (
+            <div
+              key={c.label}
+              className="group relative flex flex-col items-center bg-ink-950 px-6 py-10 text-center transition-colors duration-500 hover:bg-ink-900"
+            >
+              <span
+                className="absolute inset-x-0 top-0 h-px origin-left bg-gold-500 transition-transform duration-700"
+                style={{
+                  transform: visible ? "scaleX(1)" : "scaleX(0)",
+                  transitionDelay: `${i * 120}ms`,
+                }}
+              />
+              <span className="font-serif text-4xl font-light text-gold-400 transition-colors duration-500 group-hover:text-gold-300 lg:text-5xl">
+                {visible ? (
+                  <CountUp end={c.end} duration={2000} delay={i * 120} />
+                ) : (
+                  "0"
+                )}
+                <span className="text-gold-600">{c.suffix}</span>
+              </span>
+              <span className="mt-3 text-[10px] font-bold uppercase tracking-[0.22em] text-mist/60">{c.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Simple count-up number animation */
+function CountUp({ end, duration = 2000, delay = 0 }: { end: number; duration?: number; delay?: number }) {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      const start = performance.now();
+      const tick = (now: number) => {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setValue(Math.round(eased * end));
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, delay);
+    return () => clearTimeout(timeout);
+  }, [end, duration, delay]);
+  return <>{value}</>;
+}
+
+/* ════════════════════════ 03 · DIFFERENTIATOR ══════════════════════ */
+
+function Differentiator() {
+  return (
+    <section className="bg-ink-900 py-14 lg:py-22" aria-label="Our difference">
+      <div className="container-x">
+        <SectionHeading
+          align="center"
+          eyebrow="What Sets Us Apart"
+          title={
+            <>
+              Unified Approach.
+              <br />
+              <Gold>Client-First Process.</Gold>
+            </>
+          }
+        />
+        <Reveal delay={180}>
+          <p className="mx-auto mt-6 max-w-2xl text-center text-[15px] leading-[1.9] text-mist/80">
+            Our approach combines planning expertise, approval coordination and construction capability —
+            allowing clients to manage multiple stages of a project through a single, experienced team.
+          </p>
+        </Reveal>
+
+        <Reveal delay={260}>
+          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-px bg-gold-600/10 sm:grid-cols-2">
+            {[
+              { num: "01", title: "Planning & Documentation Expertise", desc: "Building plans, elevation design, land survey support and application preparation — structured for clearance at every stage." },
+              { num: "02", title: "End-to-End Project Coordination", desc: "From planning approvals to construction milestones, each phase is coordinated professionally — reducing delays and rework." },
+            ].map((item) => (
+              <div
+                key={item.num}
+                className="group relative bg-ink-900 px-8 py-10 transition-colors duration-500 hover:bg-ink-850 sm:h-full"
+              >
+                <span className="absolute bottom-0 left-8 right-8 h-px origin-left bg-gold-600/0 transition-all duration-500 group-hover:bg-gold-500/40" />
+                <span className="font-serif text-3xl italic text-gold-600/60 transition-colors duration-500 group-hover:text-gold-400">
+                  {item.num}
+                </span>
+                <h3 className="mt-4 font-serif text-[1.2rem] leading-snug text-bone-50 transition-colors duration-300 group-hover:text-gold-100">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-mist/70">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal delay={340}>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-[13px] leading-relaxed text-mist/55">
+            We do not claim authority to issue government approvals — our role is to help clients
+            prepare professional applications, navigate applicable processes and manage their projects
+            with better planning, transparency and coordination.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ════════════════════════ 04 · ABOUT GROUP ═══════════════════════════════════════════════════════ */
+
+function AboutGroup() {
+  return (
+    <section className="blueprint-grid hairline-t bg-ink-950 py-14 lg:py-22" aria-label="Group structure">
+      <div className="container-x">
+        <SectionHeading
+          align="center"
+          eyebrow="The Group"
+          title={
+            <>
+              Integrated Capability.
+              <br />
+              <Gold>For Every Stage.</Gold>
+            </>
+          }
+        />
+
+        <Reveal delay={180}>
+          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-px bg-gold-600/10 sm:grid-cols-2">
+            {[
+              { num: "01", title: "ARV Planning & Design Studio", desc: "Planning support for residential, commercial, institutional and industrial projects — from drawing and application to clearance." },
+              { num: "02", title: "ARV Build", desc: "Construction services delivered with structural discipline, clear pricing and professional site management." },
+            ].map((item) => (
+              <div
+                key={item.num}
+                className="group relative bg-ink-950 px-8 py-10 transition-colors duration-500 hover:bg-ink-900 sm:h-full"
+              >
+                <span className="absolute bottom-0 left-8 right-8 h-px origin-left bg-gold-600/0 transition-all duration-500 group-hover:bg-gold-500/40" />
+                <span className="font-serif text-3xl italic text-gold-600/60 transition-colors duration-500 group-hover:text-gold-400">
+                  {item.num}
+                </span>
+                <h3 className="mt-4 font-serif text-[1.2rem] leading-snug text-bone-50 transition-colors duration-300 group-hover:text-gold-100">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-mist/70">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal delay={260}>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-[15px] leading-[1.9] text-mist/80">
+            The group's structure allows a single point of coordination across planning, approvals and
+            construction — making it easier for clients to move from concept to completion with
+            consistent support.
+          </p>
+        </Reveal>
+
+        <Reveal delay={340}>
+          <div className="mx-auto mt-8 flex max-w-md flex-col gap-4 sm:flex-row sm:justify-center">
+            <Button to="/services/planning-approvals" variant="solid">
+              Planning &amp; Approvals
+            </Button>
+            <Button to="/services/construction" variant="outline">
+              Construction
+            </Button>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ════════════════════════ 05 · FOUNDER ═══════════════════════════════════════════════════════════════ */
+
+function FounderMessage() {
+  return (
+    <section className="hairline-t bg-ink-900 py-14 lg:py-22" aria-label="Founder message">
+      <div className="container-x">
+        <SectionHeading
+          align="center"
+          eyebrow="Leadership"
+          title={
+            <>
+              A Message From
+              <br />
+              <Gold>Our Founder.</Gold>
+            </>
+          }
+        />
+
+        <Reveal delay={200}>
+          <div className="mx-auto mt-8 max-w-2xl text-center">
+            <p className="eyebrow !text-gold-300">R.C. Raviraj, B.E.</p>
+            <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.22em] text-mist/70">
+              Founder &amp; Managing Director
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal delay={280}>
+          <blockquote className="relative mx-auto mt-10 max-w-3xl bg-ink-850/50 px-8 py-10 text-center sm:px-12 sm:py-12">
+            <span aria-hidden className="absolute left-0 top-0 h-full w-px bg-gradient-to-b from-transparent via-gold-500/40 to-transparent" />
+            <span aria-hidden className="absolute right-0 top-0 h-full w-px bg-gradient-to-b from-transparent via-gold-500/40 to-transparent" />
+            <svg
+              aria-hidden
+              className="mx-auto mb-5 text-gold-600/30"
+              width="32"
+              height="24"
+              viewBox="0 0 32 24"
+              fill="currentColor"
+            >
+              <path d="M0 24V14.4C0 10.267 0.733 7.2 2.2 5.2C3.733 3.133 5.933 1.667 8.8 0.8L10.8 3.6C8.8 4.4 7.267 5.6 6.2 7.2C5.2 8.8 4.667 10.667 4.6 12.8H10V24H0ZM18 24V14.4C18 10.267 18.733 7.2 20.2 5.2C21.733 3.133 23.933 1.667 26.8 0.8L28.8 3.6C26.8 4.4 25.267 5.6 24.2 7.2C23.2 8.8 22.667 10.667 22.6 12.8H28V24H18Z" />
+            </svg>
+            <p className="font-serif text-[1.15rem] italic leading-[1.9] text-bone-100/90">
+              We don't just help projects get approved — we help them get prepared. When the
+              documentation is right, the planning is structured, and the coordination is clear, the
+              approval process becomes less stressful and far more predictable.
+            </p>
+          </blockquote>
+        </Reveal>
+
+        <Reveal delay={340}>
+          <p className="mx-auto mt-10 max-w-2xl text-center text-[15px] leading-[1.9] text-mist/85">
+            With over 23 years of expertise in planning, approvals and project development, Mr.
+            Raviraj leads the practice with a focus on professional preparation, client transparency
+            and integrated project delivery — ensuring every project is positioned for a smoother
+            journey from land to completion.
+          </p>
+        </Reveal>
+
+        <Reveal delay={400}>
+          <div className="mx-auto mt-8 flex max-w-md flex-col gap-4 sm:flex-row sm:justify-center">
+            <Button to="/enquiry" variant="solid">
+              Get in Touch
+            </Button>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════ PAGE ═══════════════════════ */
 
 export default function About() {
-  PageMeta("About Us", "Learn about ARV Constructions — our story, mission, vision and why property owners choose us.");
+  PageMeta(
+    "About Us | ARV Constructions",
+    "Over 23 years of expertise in Planning, Approvals, Land Development and Construction — helping projects move with clarity and professional coordination.",
+  );
 
   return (
     <>
@@ -32,149 +360,18 @@ export default function About() {
         eyebrow="About Us"
         title={
           <>
-            Building Better.
+            An Integrated Planning &amp; Construction Practice.
             <br />
-            <em className="italic text-gold-400">Planning Smarter.</em>
+            <em className="italic text-gold-400">Built on Experience.</em>
           </>
         }
-        intro="A planning and construction practice built on one belief: a property deserves careful thought before it receives concrete."
-        image="/assets/img/plan-1_5.jpg"
+        image="/assets/img/plan-3.jpg"
       />
-
-      {/* Story split */}
-      <section className="hairline-t bg-ink-900 py-28 lg:py-36" aria-label="Company story">
-        <div className="container-x grid gap-16 lg:grid-cols-2 lg:gap-24">
-          <div>
-            <Reveal variant="img">
-              <div className="img-zoom-wrap relative overflow-hidden" style={{ aspectRatio: "3/4" }}>
-                <img
-                  src="/assets/img/plan-4_5.jpg"
-                  alt="Architectural planning work in progress"
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            </Reveal>
-            <Reveal delay={200} variant="img" className="-mt-16 ml-auto w-[55%] border-[10px] border-ink-900 sm:-mt-24">
-              <div className="img-zoom-wrap overflow-hidden" style={{ aspectRatio: "4/3" }}>
-                <img src="/assets/img/dusk-6_5.jpg" alt="Completed development at dusk" loading="lazy" className="h-full w-full object-cover" />
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="flex flex-col justify-center">
-            <SectionHeading
-              eyebrow="Our Story"
-              title={
-                <>
-                  One Roof.
-                  <br />
-                  <Gold>Every Stage.</Gold>
-                </>
-              }
-            />
-            <Reveal delay={220}>
-              <p className="mt-9 text-[15px] leading-[1.95] text-mist/85">
-                ARV Constructions brings planning and construction together with over 23 years of expertise.
-                We simplify the path from property to project — combining approval expertise, project
-                coordination and development insight to help builders and landowners make informed decisions,
-                avoid unnecessary delays and move viable projects forward with confidence. From planning and
-                documentation to approval assistance, joint venture development and construction delivery —
-                we handle the entire arc under one accountable roof.
-              </p>
-            </Reveal>
-            <Reveal delay={260}>
-              <p className="mt-6 text-[15px] leading-[1.95] text-mist/85">
-                We believe the fastest approval is a well-prepared approval. Instead of waiting for problems to appear
-                during scrutiny, we identify them early, prepare the application carefully, and keep the
-                entire approval journey under one transparent system. Our focus is simple: fewer mistakes,
-                less uncertainty, faster progress.
-              </p>
-            </Reveal>
-            <Reveal delay={300}>
-              <ul className="mt-10 space-y-4">
-                {values.map((v) => (
-                  <li key={v} className="flex items-start gap-4 text-sm text-bone-100/85">
-                    <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-500" />
-                    {v}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission / Vision */}
-      <section className="bg-ink-950 py-24 lg:py-32" aria-label="Mission and vision">
-        <div className="container-x grid gap-6 md:grid-cols-2">
-          {pillars.map((p, i) => (
-            <Reveal key={p.title} delay={i * 120}>
-              <div className="group hairline-y h-full bg-ink-900 p-10 transition-colors duration-500 hover:bg-gold-500/[0.05] lg:p-14">
-                <span aria-hidden className="font-serif text-xl italic text-gold-600">0{i + 1}</span>
-                <h2 className="display-2 mt-5 text-3xl text-bone-50">{p.title}</h2>
-                <p className="mt-5 max-w-md text-sm leading-[1.9] text-mist/75">{p.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Founder */}
-      <section className="blueprint-grid hairline-t bg-ink-900 py-24 lg:py-32" aria-label="Founder message">
-        <div className="container-x">
-          <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-[280px_1fr] md:items-center">
-            <Reveal>
-              <div className="relative mx-auto w-56 md:w-full">
-                <div className="flex aspect-square items-center justify-center border border-gold-600/25 bg-ink-850">
-                  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" aria-hidden className="text-gold-700/70">
-                    <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1" />
-                    <path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" stroke="currentColor" strokeWidth="1" />
-                  </svg>
-                </div>
-                <span aria-hidden className="absolute -bottom-3 -right-3 h-10 w-10 rotate-45 border-r border-b border-gold-500" />
-              </div>
-            </Reveal>
-            <div>
-              <Reveal variant="fade">
-                <p className="eyebrow">Founder &amp; Managing Director</p>
-                <blockquote className="mt-6 font-serif text-2xl italic leading-snug text-bone-100/90 lg:text-[2rem]">
-                  "The fastest approval is a well-prepared approval. Instead of waiting for problems to appear
-                  during scrutiny, we identify them early, prepare the application carefully, and keep the
-                  entire approval journey under one transparent system."
-                </blockquote>
-                <p className="mt-7 text-sm text-mist/60">
-                  R.C. Raviraj, B.E.
-                  <span className="mt-2 block text-xs text-mist/40">
-                    Founder & Managing Director — 23+ years of expertise in building planning, approvals and construction.
-                  </span>
-                </p>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats band */}
-      <section className="bg-ink-950 py-20" aria-label="Key figures">
-        <div className="container-x grid grid-cols-2 gap-y-12 lg:grid-cols-4">
-          {[
-            [23, "+", "Years Experience"],
-            [120, "+", "Projects"],
-            [80, "+", "Clients"],
-            [12, "+", "Ongoing Projects"],
-          ].map(([v, suf, label], i) => (
-            <Reveal key={label as string} delay={i * 90} className="text-center">
-              <p className="font-serif text-5xl font-light text-gold-400 lg:text-6xl">
-                <Counter value={v as number} suffix={suf as string} />
-              </p>
-              <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-mist/70">{label}</p>
-            </Reveal>
-          ))}
-        </div>
-
-      </section>
-
+      <Story />
+      <JourneyCounter />
+      <Differentiator />
+      <AboutGroup />
+      <FounderMessage />
       <FinalCTA />
     </>
   );

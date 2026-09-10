@@ -23,7 +23,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   const alignCls = align === "center" ? "text-center items-center" : "text-left items-start";
   return (
-    <div className={`flex flex-col gap-6 ${alignCls} ${className}`}>
+    <div className={`flex flex-col gap-4 ${alignCls} ${className}`}>
       <Reveal variant="fade">
         <div className={`flex items-center gap-4 ${align === "center" ? "justify-center" : ""}`}>
           <span aria-hidden className="h-px w-10 bg-gold-600/70" />

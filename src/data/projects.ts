@@ -2,8 +2,7 @@
  * ─────────────────────────────────────────────────────────────
  *  PROJECTS DATA MODEL
  *
- *  Real projects to be added once client confirms specific
- *  project details, photographs and descriptions.
+ *  Project photographs supplied by the client.
  * ─────────────────────────────────────────────────────────────
  */
 
@@ -32,7 +31,43 @@ export interface Project {
   mapQuery?: string;
 }
 
-export const projects: Project[] = [];
+const projectLocations = [
+  "Chennai",
+  "Ranipet",
+  "Chennai",
+  "Ranipet",
+  "Ranipet",
+  "Chennai",
+  "Chennai",
+  "Ranipet",
+  "Chennai",
+  "Ranipet",
+  "Chennai",
+] as const;
+
+export const projects: Project[] = projectLocations.map((location, index) => {
+  const image = `/assets/projects/project-${String(index + 1).padStart(2, "0")}.jpeg`;
+  const number = String(index + 1).padStart(2, "0");
+
+  return {
+    slug: `residential-project-${number}`,
+    name: `Residential Project ${number}`,
+    location,
+    category: "construction",
+    tags: ["completed"],
+    type: "Residential Building",
+    area: "Details to be confirmed",
+    status: "Completed",
+    scope: ["Planning", "Elevation Design", "Construction Coordination"],
+    overview: "Residential project details will be updated with the confirmed project information.",
+    description: [
+      "This project image has been added to the portfolio for reference.",
+      "Project specifications, area and final location details will be updated once confirmed.",
+    ],
+    cover: image,
+    gallery: [image],
+  };
+});
 
 export const projectFilters = [
   { id: "all", label: "All" },

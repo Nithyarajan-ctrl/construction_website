@@ -89,7 +89,7 @@ function Hero() {
         style={{ background: "linear-gradient(to top, rgba(8,8,10,0.95), transparent)" }}
       />
 
-      <div ref={contentRef} className="container-x relative pb-28 pt-48 md:pb-36">
+      <div ref={contentRef} className="container-x relative pb-20 pt-36 md:pb-28">
         {!playing && (
           <button
             type="button"
@@ -141,15 +141,15 @@ function Hero() {
   );
 }
 
-/* ══════════════════ 02 · INTRODUCTION / TRUST ══════════════════ */
+/* ══════════════════════ 02 · INTRODUCTION / TRUST ══════════════════════ */
 
 function TrustIntro() {
   return (
-    <section className="hairline-b relative bg-ink-900 py-28 lg:py-36" aria-label="Introduction">
-      <div className="container-x grid items-start gap-16 lg:grid-cols-[1.25fr_1fr] lg:gap-24">
+    <section className="hairline-b relative bg-ink-900 py-12 lg:py-20" aria-label="Introduction">
+      <div className="container-x grid items-start gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
         <div>
           <SectionHeading
-            eyebrow="Who We Are"
+            eyebrow="SRI VENKATESHWARA PLANNERS"
             title={
               <>
                 Building Better.
@@ -159,7 +159,7 @@ function TrustIntro() {
             }
           />
           <Reveal delay={220}>
-            <p className="mt-9 max-w-xl text-[15px] leading-[1.9] text-mist/85">
+            <p className="mt-6 max-w-xl text-[15px] leading-[1.9] text-mist/85">
               ARV Constructions is an integrated planning and construction practice with over 23 years of
               expertise. We simplify the path from property to project — combining approval expertise,
               project coordination and development insight to help builders and landowners make informed
@@ -167,14 +167,14 @@ function TrustIntro() {
             </p>
           </Reveal>
           <Reveal delay={260}>
-            <p className="mt-6 max-w-xl text-[15px] leading-[1.9] text-mist/85">
+            <p className="mt-4 max-w-xl text-[15px] leading-[1.9] text-mist/85">
               We believe the fastest approval is a well-prepared approval. Instead of waiting for problems
               to appear during scrutiny, we identify them early, prepare the application carefully, and
               keep the entire approval journey under one transparent system.
             </p>
           </Reveal>
           <Reveal delay={300}>
-            <div className="mt-10">
+            <div className="mt-8">
               <Button to="/about" variant="ghost" className="!px-0">
                 Our Story
               </Button>
@@ -217,7 +217,7 @@ function TrustIntro() {
   );
 }
 
-/* ══════════════════ 03 · THREE CORE SERVICES ══════════════════ */
+/* ══════════════════════ 03 · THREE CORE SERVICES ══════════════════════ */
 
 const coreServices = [
   {
@@ -245,19 +245,22 @@ const coreServices = [
 
 function CoreServices() {
   return (
-    <section className="bg-ink-950 py-28 lg:py-36" aria-label="Core services">
+    <section className="bg-ink-950" aria-label="Core services">
       <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-8">
-          <SectionHeading
-            eyebrow="What We Do"
-            title={
-              <>
-                Three Disciplines.
-                <br />
-                <Gold>One Standard.</Gold>
-              </>
-            }
-          />
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <Reveal variant="fade">
+              <div className="flex items-center gap-4">
+                <span aria-hidden className="h-px w-10 bg-gold-600/70" />
+                <p className="eyebrow">What We Do</p>
+              </div>
+            </Reveal>
+            <Reveal delay={90}>
+              <h2 className="display-2 mt-1 text-[clamp(2.1rem,4.6vw,3.9rem)] text-bone-50">
+                Three Disciplines.<br /><Gold>One Standard.</Gold>
+              </h2>
+            </Reveal>
+          </div>
           <Reveal delay={200}>
             <Button to="/services/planning-approvals" variant="outline" className="hidden md:inline-flex">
               All Services
@@ -265,9 +268,9 @@ function CoreServices() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-6 grid gap-5 lg:grid-cols-3 lg:gap-6">
           {coreServices.map((s, i) => (
-            <Reveal key={s.num} variant="img" delay={i * 130}>
+            <Reveal key={s.num} variant="fade" delay={i * 130}>
               <Link to={s.to} className="group block h-full focus-visible:outline-none" aria-label={`${s.title} — learn more`}>
                 <article className="flex h-full flex-col border border-gold-600/15 bg-ink-900 transition-all duration-500 hover:border-gold-600/45 hover:bg-ink-850">
                   <div className="img-zoom-wrap relative overflow-hidden" style={{ aspectRatio: "16/10" }}>
@@ -277,12 +280,12 @@ function CoreServices() {
                       {s.num}
                     </span>
                   </div>
-                  <div className="flex flex-1 flex-col p-8">
-                    <h3 className="font-serif text-[1.7rem] leading-tight text-bone-50 transition-colors duration-300 group-hover:text-gold-200">
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="font-serif text-[1.5rem] leading-tight text-bone-50 transition-colors duration-300 group-hover:text-gold-200">
                       {s.title}
                     </h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-mist/75">{s.desc}</p>
-                    <span className="mt-7 inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-500 transition-colors duration-300 group-hover:text-gold-300">
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-mist/75">{s.desc}</p>
+                    <span className="mt-5 inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-500 transition-colors duration-300 group-hover:text-gold-300">
                       Explore
                       <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden className="transition-transform duration-300 group-hover:translate-x-1.5">
                         <path d="M0 5h12M9 1l4 4-4 4" stroke="currentColor" strokeWidth="1.3" />
@@ -299,13 +302,13 @@ function CoreServices() {
   );
 }
 
-/* ══════════════════ 05 · PLANNING & APPROVALS TEASER ══════════════════ */
+/* ══════════════════════ 05 · PLANNING & APPROVALS TEASER ══════════════════════ */
 
 function PlanningTeaser() {
   return (
-    <section className="hairline-y relative overflow-hidden bg-ink-900 py-28 lg:py-36" aria-label="Planning and approvals">
+    <section className="hairline-y relative -mt-px overflow-hidden bg-ink-900 pb-12 pt-0 lg:pb-20 lg:pt-0" aria-label="Planning and approvals">
       <div className="blueprint-grid absolute inset-0 opacity-60" aria-hidden />
-      <div className="container-x relative grid gap-16 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+      <div className="container-x relative grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
             eyebrow="Service 01"
@@ -319,7 +322,7 @@ function PlanningTeaser() {
             intro="Building plans, documentation and approval assistance — prepared carefully, coordinated professionally. We support the applicable approval processes; we never claim authority to issue government licenses."
           />
           <Reveal delay={260}>
-            <div className="mt-10">
+            <div className="mt-8">
               <Button to="/services/planning-approvals" variant="solid">
                 Planning &amp; Approvals
               </Button>
@@ -330,7 +333,7 @@ function PlanningTeaser() {
         <ol className="relative space-y-0 border-l border-gold-600/20 pl-0">
           {planningProcess.map((p, i) => (
             <Reveal as="li" key={p.step} delay={i * 80}>
-              <div className="group relative flex gap-8 py-6 pl-8 transition-colors duration-300 hover:bg-gold-500/[0.04] sm:gap-10 sm:pl-10">
+              <div className="group relative flex gap-8 py-5 pl-8 transition-colors duration-300 hover:bg-gold-500/[0.04] sm:gap-10 sm:pl-10">
                 <span
                   aria-hidden
                   className="absolute -left-[5px] top-1/2 h-[9px] w-[9px] -translate-y-1/2 rotate-45 border border-gold-600 bg-ink-900 transition-colors duration-300 group-hover:bg-gold-400"
@@ -351,11 +354,11 @@ function PlanningTeaser() {
   );
 }
 
-/* ══════════════════ 06 · JOINT VENTURES ══════════════════ */
+/* ══════════════════════ 06 · JOINT VENTURES ══════════════════════ */
 
 function JVTeaser() {
   return (
-    <section className="relative overflow-hidden bg-bone-50 py-28 text-ink-900 lg:py-36" aria-label="Joint ventures">
+    <section className="relative overflow-hidden bg-gold-500 py-12 text-ink-900 lg:py-20" aria-label="Joint ventures">
       <svg aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-[520px] w-[520px] opacity-[0.07]" viewBox="0 0 200 200" fill="none">
         <rect x="30" y="60" width="60" height="110" stroke="#0c0c0e" />
         <rect x="100" y="30" width="70" height="140" stroke="#0c0c0e" />
@@ -363,10 +366,11 @@ function JVTeaser() {
       </svg>
 
       <div className="container-x relative">
-        <div className="grid gap-14 lg:grid-cols-2 lg:items-center lg:gap-24">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
             <SectionHeading
               dark
+              className="[&_.eyebrow]:!text-ink-900"
               eyebrow="Joint Ventures"
               title={
                 <>
@@ -379,14 +383,14 @@ function JVTeaser() {
               }
             />
             <Reveal delay={220}>
-              <p className="mt-8 max-w-lg text-[15px] leading-[1.9] text-ink-700/85">
+              <p className="mt-6 max-w-lg text-[15px] leading-[1.9] text-ink-700/85">
                 We collaborate with landowners through Joint Venture opportunities to transform suitable
                 properties into well-planned developments — combining your land with our planning,
                 approvals, development and construction capability.
               </p>
             </Reveal>
             <Reveal delay={300}>
-              <div className="mt-11 flex flex-col gap-4 sm:flex-row sm:gap-6">
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:gap-6">
                 <Link
                   to="/enquiry"
                   className="group inline-flex items-center justify-center gap-3 border border-ink-900 bg-ink-900 px-8 py-4 text-[11px] font-bold uppercase tracking-[0.26em] text-bone-50 transition-all duration-300 hover:bg-transparent hover:text-ink-900"
@@ -427,13 +431,13 @@ function JVTeaser() {
   );
 }
 
-/* ══════════════════ 07 · CONSTRUCTION TEASER ══════════════════ */
+/* ══════════════════════ 07 · CONSTRUCTION TEASER ══════════════════════ */
 
 function ConstructionTeaser() {
   return (
-    <section className="relative bg-ink-950 py-28 lg:py-36" aria-label="Construction">
+    <section className="relative bg-ink-950 py-12 lg:py-20" aria-label="Construction">
       <div className="container-x">
-        <div className="grid gap-16 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-20">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14">
           <div className="relative">
             <Reveal variant="img">
               <div className="img-zoom-wrap relative overflow-hidden" style={{ aspectRatio: "4/3" }}>
@@ -461,7 +465,7 @@ function ConstructionTeaser() {
               intro="Residential and commercial construction executed with structural discipline and finish quality — managed from estimate to handover."
             />
             <Reveal delay={240}>
-              <ul className="mt-10 flex flex-wrap gap-2.5">
+              <ul className="mt-8 flex flex-wrap gap-2.5">
                 {constructionProcess.map((step, i) => (
                   <li key={step} className="flex items-center gap-2.5">
                     <span className="border border-gold-600/25 bg-ink-850 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-mist/85 transition-colors duration-300 hover:border-gold-500/60 hover:text-gold-300">
@@ -475,7 +479,7 @@ function ConstructionTeaser() {
               </ul>
             </Reveal>
             <Reveal delay={320}>
-              <div className="mt-11">
+              <div className="mt-8">
                 <Button to="/services/construction" variant="outline">
                   Construction Services
                 </Button>
@@ -488,15 +492,15 @@ function ConstructionTeaser() {
   );
 }
 
-/* ══════════════════ 08 · PROJECTS PREVIEW ══════════════════ */
+/* ══════════════════════ 08 · PROJECTS PREVIEW ══════════════════════ */
 
 function ProjectsPreview() {
   const featured = projects.slice(0, 2);
   if (featured.length === 0) return null;
   return (
-    <section className="hairline-t bg-ink-900 py-28 lg:py-36" aria-label="Featured projects">
+    <section className="hairline-t bg-ink-900 py-12 lg:py-20" aria-label="Featured projects">
       <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-8">
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
             eyebrow="Portfolio"
             title={
@@ -513,12 +517,12 @@ function ProjectsPreview() {
             </Button>
           </Reveal>
         </div>
-        <div className="mt-16 grid gap-x-8 gap-y-14 md:grid-cols-2">
+        <div className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-2">
           {featured.map((p, i) => (
             <ProjectCard key={p.slug} project={p} index={i} />
           ))}
         </div>
-        <Reveal delay={120} className="mt-12 text-center md:hidden">
+        <Reveal delay={120} className="mt-10 text-center md:hidden">
           <Button to="/projects" variant="outline">View All Projects</Button>
         </Reveal>
       </div>
@@ -526,11 +530,11 @@ function ProjectsPreview() {
   );
 }
 
-/* ══════════════════ 10 · WHY CHOOSE US ══════════════════ */
+/* ══════════════════════ 10 · WHY CHOOSE US ══════════════════════ */
 
 function WhyChooseUs() {
   return (
-    <section className="bg-ink-950 py-28 lg:py-36" aria-label="Why choose us">
+    <section className="bg-ink-950 py-12 lg:py-20" aria-label="Why choose us">
       <div className="container-x">
         <SectionHeading
           align="center"
@@ -543,10 +547,10 @@ function WhyChooseUs() {
             </>
           }
         />
-        <div className="mx-auto mt-20 max-w-4xl">
+        <div className="mx-auto mt-10 max-w-4xl">
           {whyChooseUs.map((w, i) => (
             <Reveal key={w.num} delay={i * 70}>
-              <div className="group hairline-y grid grid-cols-[auto_1fr] items-baseline gap-6 px-2 py-9 transition-all duration-500 hover:bg-gold-500/[0.035] sm:grid-cols-[90px_1fr_auto] sm:gap-10 sm:px-6 lg:px-10">
+              <div className="group hairline-y grid grid-cols-[auto_1fr] items-baseline gap-6 px-2 py-7 transition-all duration-500 hover:bg-gold-500/[0.035] sm:grid-cols-[90px_1fr_auto] sm:gap-10 sm:px-6 lg:px-10">
                 <span className="font-serif text-3xl italic text-gold-600/70 transition-colors duration-500 group-hover:text-gold-400 sm:text-4xl">
                   {w.num}
                 </span>
@@ -569,7 +573,7 @@ function WhyChooseUs() {
   );
 }
 
-/* ══════════════════ 11 · OUR PROCESS ══════════════════ */
+/* ══════════════════════ 11 · OUR PROCESS ══════════════════════ */
 
 function ProcessTimeline() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -604,7 +608,7 @@ function ProcessTimeline() {
   }, []);
 
   return (
-    <section className="blueprint-grid hairline-t relative bg-ink-900 py-28 lg:py-40" aria-label="Our process">
+    <section className="blueprint-grid hairline-t relative bg-ink-900 py-12 lg:py-16" aria-label="Our process">
       <div className="container-x">
         <SectionHeading
           align="center"
@@ -618,7 +622,7 @@ function ProcessTimeline() {
           }
         />
 
-        <div ref={trackRef} className="relative mx-auto mt-24 max-w-3xl">
+        <div ref={trackRef} className="relative mx-auto mt-10 max-w-3xl">
           <div aria-hidden className="absolute bottom-0 left-[27px] top-0 w-px bg-gold-600/15 sm:left-1/2" />
           <div
             aria-hidden
@@ -626,7 +630,7 @@ function ProcessTimeline() {
             style={{ height: `${fill * 100}%` }}
           />
 
-          <ol className="space-y-16 lg:space-y-20">
+          <ol className="space-y-8 lg:space-y-10">
             {ourProcess.map((p, i) => {
               const leftSide = i % 2 === 0;
               return (
@@ -665,11 +669,11 @@ function ProcessTimeline() {
   );
 }
 
-/* ══════════════════ 12 · TEAM ══════════════════ */
+/* ══════════════════════ 12 · TEAM ══════════════════════ */
 
 function TeamStrip() {
   return (
-    <section className="hairline-t bg-ink-950 py-28" aria-label="Team">
+    <section className="hairline-t bg-ink-950 py-12 lg:py-20" aria-label="Team">
       <div className="container-x">
         <SectionHeading
           eyebrow="Leadership"
@@ -681,7 +685,7 @@ function TeamStrip() {
             </>
           }
         />
-        <div className="mt-14 grid gap-8 md:grid-cols-2 lg:max-w-4xl">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:max-w-4xl">
           {team.map((m, i) => (
             <Reveal key={m.role} delay={i * 100}>
               <div className="group hairline-y flex items-center gap-7 bg-ink-900 p-7">
@@ -705,11 +709,11 @@ function TeamStrip() {
   );
 }
 
-/* ══════════════════ 13 · TRUST & CREDIBILITY ══════════════════ */
+/* ══════════════════════ 13 · TRUST & CREDIBILITY ══════════════════════ */
 
 function TrustSection() {
   return (
-    <section className="hairline-t blueprint-grid bg-ink-900 py-28 lg:py-36" aria-label="Our commitment">
+    <section className="hairline-t blueprint-grid bg-ink-900 py-12 lg:py-20" aria-label="Our commitment">
       <div className="container-x">
         <SectionHeading
           align="center"
@@ -720,7 +724,7 @@ function TrustSection() {
             </>
           }
         />
-        <div className="mx-auto mt-16 grid max-w-4xl gap-8 sm:grid-cols-3">
+        <div className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-3">
           {[
             { num: "01", title: "Faster Preparation", desc: "Well-prepared applications mean fewer delays — we identify issues early and prepare documentation carefully." },
             { num: "02", title: "Clear Progress", desc: "Transparent communication at every stage — you always know where your project stands." },

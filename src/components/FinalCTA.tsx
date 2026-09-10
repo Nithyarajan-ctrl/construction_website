@@ -46,7 +46,7 @@ export function FinalCTA() {
       <div className="absolute inset-0 bg-ink-950/70" />
       <div className="absolute inset-0 bg-gradient-to-r from-ink-950/85 via-ink-950/40 to-ink-950/70" />
 
-      <div className="container-x relative py-32 text-center lg:py-44">
+      <div className="container-x relative py-12 text-center lg:py-16">
         <Reveal variant="fade">
           <p className="eyebrow">Begin the Conversation</p>
         </Reveal>

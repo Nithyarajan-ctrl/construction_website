@@ -49,7 +49,7 @@ export default function ProjectDetails() {
       <section className="relative flex min-h-[78svh] items-end overflow-hidden bg-ink-950">
         <img src={project.cover} alt={project.name} className="absolute inset-0 h-full w-full object-cover" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/55 to-ink-950/30" />
-        <div className="container-x relative pb-20 pt-48">
+        <div className="container-x relative pb-16 pt-36">
           <Reveal variant="fade">
             <Link to="/projects" className="group inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em] text-mist/70 transition-colors hover:text-gold-300">
               <span aria-hidden className="h-px w-8 bg-current transition-all group-hover:w-12" />
@@ -70,19 +70,19 @@ export default function ProjectDetails() {
       </section>
 
       {/* ── Overview + facts ── */}
-      <section className="hairline-y bg-ink-900 py-24 lg:py-32" aria-label="Project overview">
-        <div className="container-x grid gap-16 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+      <section className="hairline-y bg-ink-900 py-14 lg:py-20" aria-label="Project overview">
+        <div className="container-x grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-14">
           <div>
             <SectionHeading eyebrow="Overview" title={<>About This <Gold>Project.</Gold></>} />
             <Reveal delay={200}>
-              <div className="mt-9 space-y-5">
+              <div className="mt-6 space-y-4">
                 {project.description.map((d, i) => (
                   <p key={i} className="max-w-xl text-[15px] leading-[1.9] text-mist/85">{d}</p>
                 ))}
               </div>
             </Reveal>
             <Reveal delay={280}>
-              <h3 className="mt-12 text-[11px] font-bold uppercase tracking-[0.24em] text-gold-500">Services Provided</h3>
+              <h3 className="mt-8 text-[11px] font-bold uppercase tracking-[0.24em] text-gold-500">Services Provided</h3>
               <ul className="mt-5 flex flex-wrap gap-2.5">
                 {project.scope.map((s) => (
                   <li key={s} className="border border-gold-600/25 px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-mist/80">{s}</li>
@@ -104,10 +104,10 @@ export default function ProjectDetails() {
       </section>
 
       {/* ── Gallery ── */}
-      <section className="bg-ink-950 py-24 lg:py-32" aria-label="Project gallery">
+      <section className="bg-ink-950 py-14 lg:py-20" aria-label="Project gallery">
         <div className="container-x">
           <SectionHeading eyebrow="Gallery" title={<>The Project <Gold>In Frames.</Gold></>} />
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {project.gallery.map((g, i) => (
               <Reveal key={g + String(i)} variant="fade" delay={(i % 2) * 100} className={i % 3 === 0 ? "sm:col-span-2" : ""}>
                 <button
@@ -127,10 +127,10 @@ export default function ProjectDetails() {
 
       {/* ── Before / After (when provided) ── */}
       {project.beforeAfter && (
-        <section className="hairline-t bg-ink-900 py-24 lg:py-32" aria-label="Before and after">
+        <section className="hairline-t bg-ink-900 py-14 lg:py-20" aria-label="Before and after">
           <div className="container-x">
             <SectionHeading eyebrow="Transformation" title={<>Before &amp; <Gold>After.</Gold></>} />
-            <div className="mt-14 grid gap-4 md:grid-cols-2">
+            <div className="mt-10 grid gap-4 md:grid-cols-2">
               {(["before", "after"] as const).map((k, i) => (
                 <Reveal key={k} variant="img" delay={i * 130}>
                   <figure className="relative overflow-hidden">
@@ -149,11 +149,11 @@ export default function ProjectDetails() {
       )}
 
       {/* ── Location map placeholder ── */}
-      <section className="hairline-t bg-ink-950 py-24" aria-label="Location map">
+      <section className="hairline-t bg-ink-950 py-14" aria-label="Location map">
         <div className="container-x">
           <SectionHeading eyebrow="Location" title={<>Where It <Gold>Stands.</Gold></>} />
           <Reveal delay={160}>
-            <div className="blueprint-grid hairline-y mt-12 flex min-h-[320px] items-center justify-center bg-ink-900 text-center">
+            <div className="blueprint-grid hairline-y mt-8 flex min-h-[320px] items-center justify-center bg-ink-900 text-center">
               {project.mapQuery ? (
                 <iframe
                   title={`${project.name} location map`}
@@ -172,7 +172,7 @@ export default function ProjectDetails() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="relative overflow-hidden py-28 lg:py-36" aria-label="Similar project enquiry">
+      <section className="relative overflow-hidden py-14 lg:py-20" aria-label="Similar project enquiry">
         <img src="/assets/img/dusk-3_5.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover opacity-20" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-ink-950 via-ink-950/85 to-ink-950" />
         <div className="container-x relative text-center">
@@ -181,7 +181,7 @@ export default function ProjectDetails() {
             eyebrow="Next Step"
             title={<>Interested in a <Gold>Similar Project?</Gold></>}
           />
-          <Reveal delay={200} className="mt-12">
+          <Reveal delay={200} className="mt-8">
             <Button to="/enquiry" variant="solid">Get a Consultation</Button>
           </Reveal>
         </div>
@@ -189,10 +189,10 @@ export default function ProjectDetails() {
 
       {/* ── More projects ── */}
       {others.length > 0 && (
-        <section className="hairline-t bg-ink-900 py-24" aria-label="More projects">
+        <section className="hairline-t bg-ink-900 py-14" aria-label="More projects">
           <div className="container-x">
             <h2 className="eyebrow">More Projects</h2>
-            <div className="mt-10 grid gap-10 sm:grid-cols-2">
+            <div className="mt-8 grid gap-8 sm:grid-cols-2">
               {others.map((p, i) => (
                 <Reveal key={p.slug} delay={i * 110}>
                   <Link to={`/projects/${p.slug}`} className="group block">
