@@ -47,9 +47,6 @@ export default function PlanningApprovals() {
               <Reveal key={group.id} delay={(i % 2) * 90}>
                 <div className="group h-full border border-gold-600/15 bg-ink-850/55 p-6 transition-colors duration-400 hover:border-gold-600/35 sm:p-7">
                   <div className="flex items-start gap-5">
-                    <span className="pt-1 font-serif text-lg italic text-gold-600 transition-colors duration-300 group-hover:text-gold-400">
-                      {group.numbers.map((number) => String(number).padStart(2, "0")).join(" · ")}
-                    </span>
                     <div>
                       <h3 className="font-sans text-[13px] font-bold uppercase tracking-[0.2em] text-bone-50 transition-colors duration-300 group-hover:text-gold-200">
                         {group.title}

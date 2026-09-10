@@ -113,40 +113,6 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Map */}
-      <section className="bg-ink-900 py-16 lg:py-20" aria-label="Office location">
-        <div className="container-x">
-          <Reveal variant="img">
-            <div className="blueprint-grid hairline-y relative flex min-h-[320px] items-center justify-center bg-ink-950 text-center">
-              {site.contact.mapEmbedUrl ? (
-                <iframe
-                  title="Office location map"
-                  src={site.contact.mapEmbedUrl}
-                  className="h-[400px] w-full grayscale-[35%]"
-                  loading="lazy"
-                />
-              ) : (
-                <div className="px-6 py-16">
-                  <span aria-hidden className="mx-auto block h-3 w-3 rotate-45 border border-gold-500 bg-gold-500/30" />
-                  <p className="mt-5 font-serif text-lg italic text-bone-100/80">ARV Constructions Office</p>
-                  <p className="mt-2 text-xs uppercase tracking-[0.22em] text-mist/45" style={inter}>
-                    {site.contact.office}
-                  </p>
-                  <a
-                    href={site.contact.mapLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-4 inline-block text-xs uppercase tracking-[0.22em] text-gold-500 hover:text-gold-300"
-                    style={inter}
-                  >
-                    Get Directions →
-                  </a>
-                </div>
-              )}
-            </div>
-          </Reveal>
-        </div>
-      </section>
     </>
   );
 }

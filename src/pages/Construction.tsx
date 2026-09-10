@@ -57,24 +57,6 @@ export default function Construction() {
         </div>
       </section>
 
-      {/* Image band */}
-      <section aria-label="On site" className="relative">
-        <div className="grid md:grid-cols-3">
-          {[
-            { src: "/assets/img/plan-4_5.jpg", alt: "Structural construction in progress" },
-            { src: "/assets/img/plan-7_5.jpg", alt: "Site progress under supervision" },
-            { src: "/assets/img/dusk-8.jpg", alt: "Finished development at night" },
-          ].map((img, i) => (
-            <Reveal key={img.src} variant="img" delay={i * 130}>
-              <div className="img-zoom-wrap relative overflow-hidden" style={{ aspectRatio: i === 1 ? "1/1" : "4/3" }}>
-                <img src={img.src} alt={img.alt} loading="lazy" className="h-full w-full object-cover" />
-                <span aria-hidden className="absolute inset-0 bg-ink-950/25" />
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* Process chain */}
       <section className="blueprint-grid hairline-t bg-ink-950 py-14 lg:py-20" aria-label="Construction process">
         <div className="container-x">

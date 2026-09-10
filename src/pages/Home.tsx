@@ -131,12 +131,6 @@ function Hero() {
         </div>
       </div>
 
-      <div aria-hidden className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex">
-        <span className="text-[9px] font-bold uppercase tracking-[0.34em] text-mist/60">Scroll</span>
-        <span className="relative h-14 w-px overflow-hidden bg-gold-600/20">
-          <span className="scroll-hint-line absolute inset-0 bg-gold-400" />
-        </span>
-      </div>
     </section>
   );
 }
