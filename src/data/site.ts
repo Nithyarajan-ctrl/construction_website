@@ -66,9 +66,4 @@ export const serviceMenu = [
     to: "/services/construction",
     desc: "Residential & commercial construction solutions",
   },
-  {
-    label: "Other Services",
-    to: "/enquiry",
-    desc: "Renovation, interiors & project management",
-  },
 ] as const;

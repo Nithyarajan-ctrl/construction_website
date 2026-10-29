@@ -45,8 +45,8 @@ export default function Construction() {
             {constructionServices.map((s, i) => (
               <Reveal key={s.id} delay={(i % 3) * 100}>
                 <div className="group hairline-y h-full bg-ink-850/60 p-9 transition-all duration-500 hover:bg-gold-500/[0.05]">
-                  <span aria-hidden className="font-serif text-xl italic text-gold-600 transition-colors duration-300 group-hover:text-gold-400">
-                    {String(i + 1).padStart(2, "0")}
+                  <span aria-hidden className="font-serif text-xl leading-none text-gold-600 transition-colors duration-300 group-hover:text-gold-400">
+                    •
                   </span>
                   <h3 className="mt-5 font-sans text-[13px] font-bold uppercase tracking-[0.2em] text-bone-50">{s.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-mist/70">{s.blurb}</p>

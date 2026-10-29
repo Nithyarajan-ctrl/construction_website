@@ -58,7 +58,7 @@ export default function JointVentures() {
             {jvWhy.map((w, i) => (
               <Reveal key={w.title} delay={(i % 3) * 90}>
                 <div className="group border-t-2 border-ink-900/10 py-8 pr-4 transition-colors duration-400 hover:border-gold-500">
-                  <span className="font-serif text-lg italic text-gold-600">{String(i + 1).padStart(2, "0")}</span>
+                  <span aria-hidden className="font-serif text-lg leading-none text-gold-600">•</span>
                   <h3 className="mt-3 font-sans text-[13px] font-bold uppercase tracking-[0.2em] text-ink-900">{w.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-700/75">{w.desc}</p>
                 </div>

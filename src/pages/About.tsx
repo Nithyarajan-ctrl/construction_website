@@ -166,7 +166,7 @@ function Differentiator() {
             <>
               Unified Approach.
               <br />
-              <Gold>Client-First Process.</Gold>
+              <Gold>Client First Process.</Gold>
             </>
           }
         />
@@ -181,7 +181,7 @@ function Differentiator() {
           <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-px bg-gold-600/10 sm:grid-cols-2">
             {[
               { num: "01", title: "Planning & Documentation Expertise", desc: "Building plans, elevation design, land survey support and application preparation — structured for clearance at every stage." },
-              { num: "02", title: "End-to-End Project Coordination", desc: "From planning approvals to construction milestones, each phase is coordinated professionally — reducing delays and rework." },
+              { num: "02", title: "End to End Project Coordination", desc: "From planning approvals to construction milestones, each phase is coordinated professionally — reducing delays and rework." },
             ].map((item) => (
               <div
                 key={item.num}
