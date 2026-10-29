@@ -52,12 +52,14 @@ export default function PlanningApprovals() {
                         {group.title}
                       </h3>
                       <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-mist/70">
-                        {group.numbers.map((number) => (
-                          <li key={number}>
-                            <span className="mr-2 text-gold-600/80">{number}.</span>
-                            {planningServices[number - 1].title}
-                          </li>
-                        ))}
+                         {(group.items ?? group.numbers?.map((number) => planningServices[number - 1].title) ?? []).map((item) => (
+                           <li key={item} className="flex items-baseline gap-2">
+                             <span aria-hidden className="shrink-0 text-gold-500/80">
+                               •
+                             </span>
+                             <span>{item}</span>
+                           </li>
+                         ))}
                       </ul>
                       {"blurb" in group && group.blurb && <p className="mt-3 text-sm leading-relaxed text-gold-200/80">{group.blurb}</p>}
                     </div>

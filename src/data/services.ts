@@ -14,9 +14,9 @@ export const planningServices: ServiceItem[] = [
   { id: "cmda-multi-storey", title: "Multi-Storeyed & Group Development", blurb: "Approval coordination for multi-storeyed developments, group developments and special buildings." },
   { id: "cmda-layout", title: "Layout & Land Development", blurb: "Layout and land-development approval assistance for larger development proposals." },
   { id: "cmda-developer-cert", title: "CMDA Developer Certificate", blurb: "CMDA developer certificate registration assistance and documentation." },
-  { id: "cmda-zone-conversion", title: "CMDA Zone Conversion", blurb: "CMDA zone conversion applications and coordination." },
-  { id: "cmda-institution", title: "CMDA Institution Approval", blurb: "CMDA institution approval applications for educational and institutional projects." },
-  { id: "cmda-industrial", title: "CMDA Industrial Approval", blurb: "CMDA industrial approval applications for industrial and warehousing projects." },
+  { id: "cmda-zone-conversion", title: "Zone Conversion", blurb: "CMDA zone conversion applications and coordination." },
+  { id: "cmda-institution", title: "Institution Approval", blurb: "CMDA institution approval applications for educational and institutional projects." },
+  { id: "cmda-industrial", title: "Industrial Approval", blurb: "CMDA industrial approval applications for industrial and warehousing projects." },
   { id: "cmda-compliance", title: "Planning Rule Compliance Review", blurb: "Planning and development rule compliance review, regularisation and compliance assistance." },
   { id: "cmda-objection", title: "Objection Response Coordination", blurb: "Scrutiny and objection response coordination with planning authorities." },
   { id: "cmda-revise", title: "Approval Revision & Resubmission", blurb: "Approval revision and resubmission coordination when modifications are required." },
@@ -25,7 +25,7 @@ export const planningServices: ServiceItem[] = [
   { id: "cmda-documentation", title: "Documentation & Final Handover", blurb: "Approval documentation, verification and final handover coordination." },
   { id: "dtcp-approval", title: "DTCP Approval", blurb: "DTCP land and building approval coordination including zone conversion support." },
   { id: "rera", title: "RERA Registration", blurb: "RERA registration guidance and documentation support for applicable projects." },
-  { id: "gcc-approval", title: "Chennai Corporation Approval", blurb: "Greater Chennai Corporation building permit and approval coordination." },
+  { id: "gcc-approval", title: "Chennai Corporation Regularization Approval for Land and Subdivision Approval", blurb: "Greater Chennai Corporation regularization and subdivision approval coordination." },
   { id: "arch-elevation", title: "Architect 3D Elevation", blurb: "Architectural elevation design and 3D visualization for planning submissions." },
   { id: "structural", title: "Structural Designing", blurb: "Structural design coordination and drawing preparation." },
   { id: "soil-test", title: "Soil Test & Geotech", blurb: "Soil testing, geotechnical engineering and geotech apex survey services." },
@@ -35,17 +35,43 @@ export const planningServices: ServiceItem[] = [
 ];
 
 /** Related approval services shown together as one planning point. */
-export const planningServiceGroups = [
-  { id: "planning-building", numbers: [1, 2, 3, 4], title: "Planning & Building Permission" },
-  { id: "development-approvals", numbers: [5, 6, 9, 10, 11, 12], title: "Development & Compliance Approvals" },
-  { id: "land-development", numbers: [7, 8], title: "Layout & Land Development" },
+export interface PlanningServiceGroup {
+  id: string;
+  title: string;
+  numbers?: number[];
+  items?: string[];
+  blurb?: string;
+}
+
+export const planningServiceGroups: PlanningServiceGroup[] = [
+  { id: "planning-building", numbers: [2, 3, 4], title: "Planning & Building Permission" },
+  { id: "development-approvals", numbers: [1, 5, 6, 9, 10, 11, 12, 18], title: "Development & Compliance Approvals" },
+  {
+    id: "greater-chennai-approval",
+    title: "Greater Chennai Corporation Approval",
+    items: [
+      "Corporation building planning",
+      "Layout development",
+      "Regularisation approval",
+      "Engineering registration certificate",
+      "Engineering and builder developer certificate",
+    ],
+  },
   { id: "application-support", numbers: [13], title: "Application Support" },
-  { id: "clearance-handover", numbers: [14, 15, 16, 17, 19], title: "Clearance, Revision & Handover" },
+  { id: "clearance-handover", numbers: [14, 15, 16, 17], title: "Clearance, Revision & Handover" },
   {
     id: "dtcp-building-land",
-    numbers: [18, 20],
     title: "DTCP, Building & Land Approvals",
-    blurb: "DTCP zone conversion, building approval, land approval, land layout, NOC, layout approval and constitution building.",
+    items: [
+      "DTCP zone conversion",
+      "Building approval",
+      "Land approval",
+      "Land layout",
+      "NOC",
+      "Layout approval",
+      "Construction building",
+      "Chennai Corporation Regularization Approval for Land and Subdivision Approval",
+    ],
   },
   { id: "design-coordination", numbers: [21, 22, 23, 24], title: "Design & Technical Coordination" },
   { id: "feasibility-drawings", numbers: [25, 26], title: "Feasibility & Approval-Oriented Drawings" },
