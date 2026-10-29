@@ -23,11 +23,11 @@ export const site = {
     whatsappAlt: "9841240029",
     whatsappAltHref: "https://wa.me/919841240029",
     email: "arvcontsructions@gmail.com",
-    office: "1B, Kamalam Nagar, Kolathur, Chennai 600099",
+    office: "Sri kamalam nagar 1 st street , Kolathur , Chennai 99 Landmark - nearby water Canal Road , alliance orchid springs",
     hours: "Mon – Sat: 9:00 AM – 7:00 PM",
     areas: "Chennai, Tiruvallur, Kanchipuram, Coimbatore, Madurai",
     mapEmbedUrl: "",
-    mapLink: "https://maps.google.com/?q=Kamalam+Nagar+Kolathur+Chennai+600099",
+    mapLink: "https://maps.google.com/?q=Sri+Kamalam+Nagar+1st+Street+Kolathur+Chennai+99",
   },
 
   socials: [

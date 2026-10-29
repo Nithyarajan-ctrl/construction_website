@@ -81,7 +81,7 @@ export function Footer() {
               <ul className="mt-6 space-y-4 text-sm text-mist/75">
                 <li>Phone: <span className="text-bone-100">{site.contact.phone}</span></li>
                 <li>Email: <span className="text-bone-100">{site.contact.email}</span></li>
-                <li>Office: <span className="text-bone-100">{site.contact.office}</span></li>
+                <li>Address : <span className="text-bone-100">{site.contact.office}</span></li>
               </ul>
               <ul className="mt-7 flex gap-3">
                 {site.socials.map((s) => (

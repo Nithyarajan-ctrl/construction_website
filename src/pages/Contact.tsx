@@ -40,7 +40,7 @@ const channels = [
     ),
   },
   {
-    label: "Office",
+    label: "Address :",
     value: site.contact.office,
     action: "GET DIRECTIONS",
     href: site.contact.mapLink,
