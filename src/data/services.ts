@@ -23,7 +23,7 @@ export const planningServices: ServiceItem[] = [
   { id: "cmda-noc", title: "NOC & Departmental Clearance", blurb: "Required NOC coordination across all relevant departments — CMRL, Fire, CMWSSB, TNPCB, Electricity, Revenue and Highways." },
   { id: "cmda-stalled", title: "Existing & Stalled Application Review", blurb: "Review and recovery of existing or stalled planning applications." },
   { id: "cmda-documentation", title: "Documentation & Final Handover", blurb: "Approval documentation, verification and final handover coordination." },
-  { id: "dtcp-approval", title: "DTCP Approval", blurb: "DTCP land and building approval coordination including zone conversion support." },
+  { id: "dtcp-approval", title: "Approval", blurb: "Land and building approval coordination including zone conversion support." },
   { id: "rera", title: "RERA Registration", blurb: "RERA registration guidance and documentation support for applicable projects." },
   { id: "gcc-approval", title: "Chennai Corporation Regularization Approval for Land and Subdivision Approval", blurb: "Greater Chennai Corporation regularization and subdivision approval coordination." },
   { id: "arch-elevation", title: "Architect 3D Elevation", blurb: "Architectural elevation design and 3D visualization for planning submissions." },
@@ -45,7 +45,7 @@ export interface PlanningServiceGroup {
 
 export const planningServiceGroups: PlanningServiceGroup[] = [
   { id: "planning-building", numbers: [2, 3, 4], title: "Planning & Building Permission" },
-  { id: "development-approvals", numbers: [1, 5, 6, 9, 10, 11, 12, 18], title: "Development & Compliance Approvals" },
+  { id: "development-approvals", numbers: [1, 5, 6, 9, 10, 11, 12, 19], title: "Development & Compliance Approvals" },
   {
     id: "greater-chennai-approval",
     title: "Greater Chennai Corporation Approval",
@@ -64,6 +64,7 @@ export const planningServiceGroups: PlanningServiceGroup[] = [
     title: "DTCP, Building & Land Approvals",
     items: [
       "DTCP zone conversion",
+      "Approval",
       "Building approval",
       "Land approval",
       "Land layout",
